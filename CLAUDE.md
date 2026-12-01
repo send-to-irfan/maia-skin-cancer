@@ -1,0 +1,2 @@
+# Context for AI assistants
+Single project repo `maia-skin-cancer` (Skin Cancer Detection (Benign vs Malignant)). Library in `medimg/` (mirrored from a shared source; fix bugs in all repos). Train on Colab via `notebooks/train_colab.ipynb`; never fabricate results; `python tools/update_readme.py` after copying real results into `results/`. Config is `config.yaml`; overrides: `--set key=value`; baseline: `--baseline`. Constraint: owner has no local GPU.

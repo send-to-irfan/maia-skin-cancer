@@ -1,0 +1,14 @@
+torch>=2.2
+torchvision
+timm>=1.0
+albumentations>=1.4
+opencv-python-headless
+scikit-learn
+pandas
+pyyaml
+matplotlib
+segmentation-models-pytorch>=0.3.3
+grad-cam
+kaggle
+tqdm
+pillow

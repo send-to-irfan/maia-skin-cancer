@@ -1,0 +1,28 @@
+# Applied on top of a project config with `--baseline`.
+# A deliberately plain transfer-learning recipe (what most public notebooks do),
+# trained on the IDENTICAL split, so the improvement of the full recipe is measured honestly.
+name_suffix: _baseline
+model:
+  name: resnet50.a1_in1k
+  drop_rate: 0.0
+  drop_path_rate: 0.0
+  encoder: resnet34
+aug:
+  rotate: 10
+  scale: 0.0
+  color_jitter: false
+  clahe: false
+  brightness_contrast: false
+train:
+  epochs: 10
+  lr: 3.0e-4
+  weight_decay: 0.01
+  label_smoothing: 0.0
+  mixup: 0.0
+  ema: 0.0
+  tta: false
+  folds: 1
+  class_weights: false
+  balanced_sampler: false
+explain:
+  gradcam: false

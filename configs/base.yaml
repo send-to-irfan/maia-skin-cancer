@@ -1,0 +1,66 @@
+# Default config. Every project config overrides only what differs.
+seed: 42
+task: classification          # classification | regression | segmentation
+name: unnamed
+output_dir: outputs
+
+data:
+  kind: folder                # folder | csv | seg
+  root: null                  # auto-resolved (CLI > /kaggle/input > data/<name> download)
+  img_size: 320
+  val_frac: 0.15
+  test_frac: 0.15
+  label_from: parent          # parent | grandparent  (folder kind)
+  ignore_substr: []           # skip files whose name contains any of these
+  ignore_dirs: []             # skip any directory with these names
+  exts: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+  num_workers: 4
+  pre: none                   # none | ben (Ben Graham fundus) | clahe
+  # csv kind
+  csv: null
+  image_col: null
+  label_col: null
+  image_dir: ""
+  image_ext: ""
+  # seg kind
+  mask_suffix: "_mask"
+
+model:
+  name: convnext_small.fb_in22k_ft_in1k
+  pretrained: true
+  drop_rate: 0.2
+  drop_path_rate: 0.2
+  # segmentation
+  arch: Unet
+  encoder: efficientnet-b4
+
+aug:
+  hflip: true
+  vflip: false
+  rotate: 15
+  scale: 0.1
+  color_jitter: false
+  clahe: false
+  brightness_contrast: true
+
+train:
+  epochs: 25
+  batch_size: 24
+  lr: 2.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 1
+  label_smoothing: 0.1
+  mixup: 0.0                  # mixup alpha, 0 = off (classification only)
+  amp: true
+  grad_clip: 1.0
+  patience: 8
+  balanced_sampler: false
+  class_weights: true
+  ema: 0.999                  # 0 = off
+  tta: true
+  folds: 1                    # >1 => k-fold ensemble (strongest, slowest)
+  max_samples: null           # smoke tests
+
+explain:
+  gradcam: true
+  n_images: 8

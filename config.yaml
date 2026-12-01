@@ -1,0 +1,10 @@
+name: 01_skin_cancer
+title: Skin Cancer Detection (Benign vs Malignant)
+modality: Dermoscopy
+kaggle: {type: dataset, slug: fanconic/skin-cancer-malignant-vs-benign, url: "https://www.kaggle.com/datasets/fanconic/skin-cancer-malignant-vs-benign"}
+summary: Binary lesion classification on ISIC dermoscopy images.
+beat: Public notebooks mostly fine-tune ResNet/VGG at 224px with basic flips. Beat that with a ConvNeXt backbone, colour-aware augmentation, TTA, EMA and optional k-fold ensembling.
+ideas: [Sensitivity-first threshold tuning (a missed cancer is costly), Colour-constancy preprocessing, Calibration with temperature scaling, External validation on ISIC 2019/2020]
+data: {img_size: 384}
+aug: {vflip: true, rotate: 30, color_jitter: true}
+train: {epochs: 25, batch_size: 20, folds: 1}
