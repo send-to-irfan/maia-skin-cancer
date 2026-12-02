@@ -53,4 +53,4 @@ Override anything from the CLI, e.g. `--set train.epochs=30 model.name=tf_effici
 ## Repository layout
 `config.yaml` project settings, `medimg/` training library, `configs/` defaults + baseline recipe, `notebooks/` Colab runner, `results/` metrics and figures.
 
-Part of a series of medical-imaging projects: see the [portfolio](https://send-to-irfan.github.io/maia-portfolio/).
+Part of a series of medical-imaging projects: see the [portfolio](https://send-to-irfan.github.io/portfolio/).
